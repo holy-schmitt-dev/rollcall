@@ -4,7 +4,7 @@ Last updated: December 26, 2026
 
 Roll Call runs only on your Mac. It does not collect, send or sell any data. It has no analytics, no crash reporting service, no ads, no third-party code and no account, and it sends nothing to the internet.
 
-This describes the code in this repository today. There is no release yet. This policy will be updated before any change to what Roll Call reads, stores or sends.
+This describes the code in this repository today and the releases built from it. This policy will be updated before any change to what Roll Call reads, stores or sends.
 
 ## What Roll Call looks at
 

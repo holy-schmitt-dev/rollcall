@@ -16,7 +16,7 @@ Roll Call is a free, open-source Mac app that shows a live picture of every devi
 
 It only looks. Roll Call never signs in to anything, never changes a device, and sends nothing to the internet.
 
-> **Status: early development.** The first release has not been published yet, so the Download button has nothing to fetch until it is. You can build the app from source and run the tests. It has been run on two home networks. Several parts below have not been through a full check; the table under [Feature status](#feature-status) says which.
+> **Status: early development.** Version 0.1.0 is the first release. You can download it above, or build the app from source and run the tests. It has been run on two home networks. Several parts below have not been through a full check; the table under [Feature status](#feature-status) says which.
 
 ## Download
 
@@ -70,7 +70,7 @@ Everything it sends is listed in [docs/requests.md](docs/requests.md).
 | Descriptions by another local model | A server on this Mac or this network that answers `/v1/models` and `/v1/chat/completions` | Built and unit tested. Run against one server on the same Mac. A server on a second machine has not been tried |
 | Find their makers | One read of `/usr/sbin/arp -an` with admin rights, after the macOS password prompt | Built and unit tested with fakes. Not yet run end to end |
 | Reduce Motion | Motion is replaced by plain state changes | Unit tested. Not yet checked by eye |
-| Download | A DMG built by `scripts/release.sh`: Developer ID signing, notarization by Apple, stapling | The script builds and signs the DMG, and the signed app was opened on one Mac. No release has been notarized or published yet |
+| Download | A DMG built by `scripts/release.sh`: Developer ID signing, notarization by Apple, stapling | Version 0.1.0 is signed, notarized and stapled, and macOS accepts the DMG and the app inside it. The release app was opened on one Mac. The DMG has not yet been downloaded and opened on a second Mac |
 
 ## Requirements
 

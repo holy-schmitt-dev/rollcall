@@ -14,7 +14,7 @@ Roll Call is a free project maintained on a best-effort basis. We will reply as 
 
 ## Supported versions
 
-Reports are taken against the latest code on the `main` branch. There is no release yet.
+Reports are taken against the latest release and the latest code on the `main` branch.
 
 ## In scope
 
