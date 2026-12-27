@@ -6,11 +6,27 @@
 
 See what's on your network.
 
+<p align="center">
+  <a href="https://github.com/holy-schmitt-dev/rollcall/releases/latest/download/RollCall.dmg">
+    <img src="https://img.shields.io/badge/Download-Roll%20Call%20for%20Mac-5B3FD9?style=for-the-badge&logo=apple&logoColor=white" alt="Download Roll Call for Mac">
+  </a>
+</p>
+
 Roll Call is a free, open-source Mac app that shows a live picture of every device on the network your Mac is connected to: what each one is, who made it, what it offers and when it comes and goes. Each device is drawn as a small beige machine on one desk.
 
 It only looks. Roll Call never signs in to anything, never changes a device, and sends nothing to the internet.
 
-> **Status: early development.** There is no download yet. You can build the app from source and run the tests. It has been run on two home networks. Several parts below have not been through a full check; the table under [Feature status](#feature-status) says which.
+> **Status: early development.** The first release has not been published yet, so the Download button has nothing to fetch until it is. You can build the app from source and run the tests. It has been run on two home networks. Several parts below have not been through a full check; the table under [Feature status](#feature-status) says which.
+
+## Download
+
+**[Download Roll Call for macOS](https://github.com/holy-schmitt-dev/rollcall/releases/latest/download/RollCall.dmg)**: this link always fetches `RollCall.dmg` from the newest release. Roll Call needs macOS 26 or later on a Mac with Apple Silicon.
+
+1. Open `RollCall.dmg` and drag Roll Call to Applications.
+2. Open Roll Call. If macOS asks you to confirm opening an app downloaded from the internet, click Open.
+3. When macOS asks whether Roll Call may find devices on your local network, click Allow. Without it the app can see nothing.
+
+The DMG also includes these steps in "How to open Roll Call.txt". Release builds are made with `scripts/release.sh`, which signs the app with a Developer ID and has Apple notarize the DMG.
 
 ## Screenshots
 
@@ -54,11 +70,12 @@ Everything it sends is listed in [docs/requests.md](docs/requests.md).
 | Descriptions by another local model | A server on this Mac or this network that answers `/v1/models` and `/v1/chat/completions` | Built and unit tested. Run against one server on the same Mac. A server on a second machine has not been tried |
 | Find their makers | One read of `/usr/sbin/arp -an` with admin rights, after the macOS password prompt | Built and unit tested with fakes. Not yet run end to end |
 | Reduce Motion | Motion is replaced by plain state changes | Unit tested. Not yet checked by eye |
-| Download | | None yet. Build from source |
+| Download | A DMG built by `scripts/release.sh`: Developer ID signing, notarization by Apple, stapling | The script builds and signs the DMG, and the signed app was opened on one Mac. No release has been notarized or published yet |
 
 ## Requirements
 
 - macOS 26 or later. Roll Call is developed on macOS 27.2 and has not been tried on macOS 26.
+- The download is built for Apple Silicon.
 - To build: a Swift 6.2 toolchain (the one in current Xcode).
 - Optional: Apple Intelligence turned on, for descriptions from Apple's on-device model.
 
@@ -81,6 +98,14 @@ open "build/Roll Call.app"
 The script signs the app with an Apple Development or Developer ID identity if your Mac has one, and ad hoc otherwise.
 
 The package, its targets and the bundle identifier keep the working name NetworkMap. The app's name is Roll Call.
+
+### Make a release build
+
+```sh
+scripts/package-app.sh
+```
+
+This builds the app in release and writes `dist/Roll Call.app`, ad-hoc signed for your Mac only. `scripts/release.sh` goes on to sign it with a Developer ID, make `dist/RollCall.dmg` and have Apple notarize it. It needs a Developer ID identity and notary credentials in your keychain, and it uploads nothing except the notarization submission. The comments at the top of the script say how to run it.
 
 ## Permissions
 

@@ -20,7 +20,9 @@ Roll Call is a free, open-source (MIT), local-only Mac app that shows a live pic
 - A model is optional. Apple's on-device model, or a server on this Mac or this network that the user chose. Never Apple's cloud model, never a server on the internet.
 
 ## Commands
-- `swift build`, `swift test`, and `./scripts/make-app.sh` to wrap the build into `build/Roll Call.app`.
+- `swift build`, `swift test`, and `./scripts/make-app.sh` to wrap the debug build into `build/Roll Call.app`.
+- `scripts/package-app.sh` builds the release app into `dist/`. `scripts/release.sh` signs it, makes `dist/RollCall.dmg` and notarizes it; run it only when the maintainer asks for a release. Never create a tag or a GitHub release, and never notarize, without being asked.
+- The README's download button points at `releases/latest/download/RollCall.dmg`, so every release's DMG is uploaded under exactly that name.
 - Tests must never send anything to a real network or write outside a temporary folder. Never write the app's saved settings from a test or a development run; override them with launch arguments.
 
 ## Layout (SwiftPM only)

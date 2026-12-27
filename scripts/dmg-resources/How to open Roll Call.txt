@@ -1,0 +1,16 @@
+How to open Roll Call
+
+1. Drag Roll Call onto the Applications folder in this window.
+2. Open Roll Call from Applications. If macOS asks whether to open an app downloaded
+   from the internet, click Open.
+3. macOS asks whether Roll Call may find devices on your local network. Click Allow.
+   Without it Roll Call can see nothing.
+
+Before you run it: Roll Call looks closely at whatever network your Mac is on. It pings
+every address and tries a short list of ports on each device that answers. Run it on
+networks that are yours or that you are allowed to look at.
+
+Roll Call needs macOS 26 or later. It only looks: it never signs in to anything, never
+changes a device and sends nothing to the internet.
+
+More: https://github.com/holy-schmitt-dev/rollcall
