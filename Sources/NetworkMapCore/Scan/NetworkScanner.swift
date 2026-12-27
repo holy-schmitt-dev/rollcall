@@ -7,6 +7,9 @@ public actor NetworkScanner {
     public struct Timing: Sendable {
         /// How often each known device is checked for a response.
         public var liveness: Duration = .seconds(45)
+        /// How soon to look again when there is nothing to see: macOS has not allowed the app yet, or the Mac
+        /// is on no network. The owner is often fixing exactly that, with the window in front of them.
+        public var waiting: Duration = .seconds(2)
         /// How often the subnet is swept and devices are looked at closely.
         public var fullSweep: Duration = .seconds(300)
         public var pingTimeout: Duration = .seconds(1)
@@ -523,7 +526,7 @@ public actor NetworkScanner {
 
     private func nap() async {
         let sleep = timing.sleep
-        let duration = timing.liveness
+        let duration = state == .blocked || state == .noNetwork ? timing.waiting : timing.liveness
         let task = Task { await sleep(duration) }
         napTask = task
         await task.value

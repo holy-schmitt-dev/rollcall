@@ -380,7 +380,7 @@ private let registry = MakerRegistry(makers: "d0:3f:27\tWyze Labs Inc\n", names:
         #expect(kit.pinger.asked.count + kit.ports.calls.count + kit.names.asked.count == 0)
     }
 
-    @Test(.timeLimit(.minutes(1))) func whenBlockedItAsksAgainEvery45SecondsWithoutSpinning() async {
+    @Test(.timeLimit(.minutes(1))) func whenBlockedItAsksAgainEveryTwoSecondsWithoutSpinning() async {
         let kit = Kit()
         kit.access.allowed = false
         let naps = CallLog<Duration>()
@@ -393,11 +393,59 @@ private let registry = MakerRegistry(makers: "d0:3f:27\tWyze Labs Inc\n", names:
         box.scanner = scanner
         await scanner.run(level: .lookClosely)
 
-        #expect(naps.all == [.seconds(45), .seconds(45), .seconds(45)])
+        #expect(naps.all == [.seconds(2), .seconds(2), .seconds(2)])
         #expect(kit.access.calls.count == 3)
         #expect(kit.neighbours.calls.count + kit.upnp.calls.count + kit.browser.starts.count + kit.pinger.asked.count == 0)
         #expect(await scanner.current.state == .blocked)
         #expect(await scanner.current.devices.isEmpty)
+    }
+
+    /// On first launch macOS refuses the app until the owner clicks Allow. They are watching the window then.
+    @Test(.timeLimit(.minutes(1))) func beingAllowedIsNoticedWithinMomentsAndTheListFillsIn() async {
+        let kit = Kit()
+        kit.access.allowed = false
+        kit.upnp.devices = [gateway()]
+        let naps = CallLog<Duration>()
+        let box = ScannerBox()
+        var timing = NetworkScanner.Timing()
+        timing.sleep = { duration in
+            // Allow is clicked during the second pause.
+            switch naps.add(duration) {
+            case 2: kit.access.allowed = true
+            case 3...: await box.scanner?.stop()
+            default: break
+            }
+        }
+        let scanner = kit.scanner(timing: timing)
+        box.scanner = scanner
+        await scanner.run(level: .listen)
+
+        #expect(naps.all == [.seconds(2), .seconds(2), .seconds(45)])
+        #expect(await scanner.current.state == .listening)
+        #expect(await scanner.current.devices.map(\.id) == ["ip:192.168.1.1"])
+    }
+
+    @Test(.timeLimit(.minutes(1))) func joiningANetworkIsNoticedWithinMoments() async {
+        let kit = Kit()
+        let home = kit.subnet
+        kit.subnet = nil
+        kit.upnp.devices = [gateway()]
+        let naps = CallLog<Duration>()
+        let box = ScannerBox()
+        var timing = NetworkScanner.Timing()
+        timing.sleep = { duration in
+            switch naps.add(duration) {
+            case 1: kit.subnet = home
+            default: await box.scanner?.stop()
+            }
+        }
+        let scanner = kit.scanner(timing: timing)
+        box.scanner = scanner
+        await scanner.run(level: .listen)
+
+        #expect(naps.all == [.seconds(2), .seconds(45)])
+        #expect(await scanner.current.state == .listening)
+        #expect(await scanner.current.devices.count == 1)
     }
 
     @Test func theNetworkIsKnownByItsRoutersIdentifier() async {
