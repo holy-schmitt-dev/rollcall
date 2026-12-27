@@ -56,21 +56,21 @@ Roll Call looks closely at whatever network your Mac joins, without asking first
 
 Everything it sends is listed in [docs/requests.md](docs/requests.md).
 
-## Feature status
+## How each part works
 
-| Feature | How it works | Status |
-|---|---|---|
-| Finding devices | Bonjour (multicast DNS), a UPnP search, the Mac's own table of neighbours, ping, and reverse names from the router | Built and unit tested. Run on two home networks |
-| Close look | A ping to every address on the subnet, 29 common ports, the front page of any web port, the greeting on ports 21, 22 and 23 | Built and unit tested. Run on two home networks |
-| Router report | Two read-only UPnP questions to the router: its status and the ports it has opened to the internet | Built and unit tested. Run against two routers |
-| Kind, maker and name | Rules over what a device announces, plus the bundled IEEE registry of hardware address prefixes | Built and unit tested. macOS hides hardware addresses from apps, so a device that announces nothing has no maker until you run "Find their makers" or name it yourself |
-| The desk | Drawn in SwiftUI from flat isometric boxes | Built. The layout and motion rules are unit tested; the window was checked in pictures with made-up devices, not by hand |
-| History and away | A log per network of first sightings, silences and returns | Built and unit tested. "Went quiet" and "came back" have only been seen with made-up data so far |
-| Descriptions by Apple's on-device model | Apple's Foundation Models framework, on this Mac | Built. Run on one Mac with Apple Intelligence turned on |
-| Descriptions by another local model | A server on this Mac or this network that answers `/v1/models` and `/v1/chat/completions` | Built and unit tested. Run against one server on the same Mac. A server on a second machine has not been tried |
-| Find their makers | One read of `/usr/sbin/arp -an` with admin rights, after the macOS password prompt | Built and unit tested with fakes. Not yet run end to end |
-| Reduce Motion | Motion is replaced by plain state changes | Unit tested. Not yet checked by eye |
-| Download | A DMG built by `scripts/release.sh`: Developer ID signing, notarization by Apple, stapling | Version 0.1.0 is signed, notarized and stapled, and macOS accepts the DMG and the app inside it. The release app was opened on one Mac. The DMG has not yet been downloaded and opened on a second Mac |
+| Feature | How it works |
+|---|---|
+| Finding devices | Bonjour (multicast DNS), a UPnP search, the Mac's own table of neighbours, ping, and reverse names from the router |
+| Close look | A ping to every address on the subnet, 29 common ports, the front page of any web port, the greeting on ports 21, 22 and 23 |
+| Router report | Two read-only UPnP questions to the router: its status and the ports it has opened to the internet |
+| Kind, maker and name | Rules over what a device announces, plus the bundled IEEE registry of hardware address prefixes. macOS hides hardware addresses from apps, so a device that announces nothing has no maker until you run "Find their makers" or name it yourself |
+| The desk | Drawn in SwiftUI from flat isometric boxes |
+| History and away | A log per network of first sightings, silences and returns, kept on this Mac |
+| Descriptions by Apple's on-device model | Apple's Foundation Models framework, on a Mac with Apple Intelligence turned on |
+| Descriptions by another local model | A server on this Mac or this network that answers `/v1/models` and `/v1/chat/completions` |
+| Find their makers | One read of `/usr/sbin/arp -an` with admin rights, after the macOS password prompt |
+| Reduce Motion | Motion is replaced by plain state changes |
+| Download | A DMG signed with a Developer ID and notarized by Apple, built by `scripts/release.sh` |
 
 ## Requirements
 
