@@ -16,7 +16,7 @@ Roll Call is a free, open-source Mac app that shows a live picture of every devi
 
 It only looks. Roll Call never signs in to anything, never changes a device, and sends nothing to the internet.
 
-> **Status: early development.** Version 0.1.0 is the first release. You can download it above, or build the app from source and run the tests. It has been run on two home networks. Several parts below have not been through a full check; the table under [Feature status](#feature-status) says which.
+> **Status: early development.** Version 0.1.0 is available as a signed, notarized download (see [Download](#download)). You can also build the code from source and run the tests.
 
 ## Download
 
