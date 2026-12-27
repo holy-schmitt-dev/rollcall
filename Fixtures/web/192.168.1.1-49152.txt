@@ -1,0 +1,8 @@
+HTTP/1.1 404
+SERVER: Linux/3.14.77, UPnP/1.0, Portable SDK for UPnP devices/1.6.19
+CONNECTION: close
+CONTENT-LENGTH: 48
+CONTENT-TYPE: text/html
+
+
+<html><body><h1>404 Not Found</h1></body></html>

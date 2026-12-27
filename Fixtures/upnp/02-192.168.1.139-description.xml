@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<root xmlns="urn:schemas-upnp-org:device-1-0">
+<specVersion>
+<major>1</major>
+<minor>0</minor>
+</specVersion>
+<device>
+<deviceType>urn:schemas-wifialliance-org:device:WFADevice:1</deviceType>
+<friendlyName>Linksys10005</friendlyName>
+<manufacturer>Linksys</manufacturer>
+<modelDescription>Velop</modelDescription>
+<modelName>WHW03</modelName>
+<modelNumber>WHW03</modelNumber>
+<serialNumber>00000000000000</serialNumber>
+<UDN>uuid:49212f56-ece4-a80b-456d-52b4ad8b8497</UDN>
+<serviceList>
+<service>
+<serviceType>urn:schemas-wifialliance-org:service:WFAWLANConfig:1</serviceType>
+<serviceId>urn:wifialliance-org:serviceId:WFAWLANConfig1</serviceId>
+<SCPDURL>wps_scpd.xml</SCPDURL>
+<controlURL>wps_control</controlURL>
+<eventSubURL>wps_event</eventSubURL>
+</service>
+</serviceList>
+</device>
+</root>

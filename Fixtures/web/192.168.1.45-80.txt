@@ -1,0 +1,5 @@
+HTTP/1.1 404
+Connection: close
+
+
+<html><head><title>Nucleus Server Error</title></head><b>404: Not Found</b></html>

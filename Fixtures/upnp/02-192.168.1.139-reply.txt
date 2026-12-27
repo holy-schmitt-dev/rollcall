@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=1801
+DATE: Sat, 26 Dec 2026 03:52:24 GMT
+EXT:
+LOCATION: http://192.168.1.139:49152/wps_device.xml
+SERVER: Unspecified, UPnP/1.0, Unspecified
+ST: upnp:rootdevice
+USN: uuid:49212f56-ece4-a80b-456d-52b4ad8b8497::upnp:rootdevice
+

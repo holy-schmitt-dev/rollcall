@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<root xmlns="urn:schemas-upnp-org:device-1-0" xmlns:pnpx="http://schemas.microsoft.com/windows/pnpx/2005/11" xmlns:df="http://schemas.microsoft.com/windows/2008/09/devicefoundation">
+<specVersion>
+<major>1</major>
+<minor>0</minor>
+</specVersion>
+<device>
+<pnpx:X_hardwareId>VEN_0BD5&amp;DEV_0002&amp;REV_01 VEN_0033&amp;DEV_0008&amp;REV_01</pnpx:X_hardwareId>
+<pnpx:X_deviceCategory>NetworkInfrastructure.Router NetworkInfrastructure.AccessPoint</pnpx:X_deviceCategory>
+<df:X_deviceCategory>Network.Router.Wireless</df:X_deviceCategory>
+<df:X_modelId>27F66E2B-866B-6795-42FD-0275159F3DA6</df:X_modelId>
+<deviceType>urn:schemas-upnp-org:device:InternetGatewayDevice:2</deviceType>
+<friendlyName>Linksys10002</friendlyName>
+<manufacturer>Linksys</manufacturer>
+<manufacturerURL>http://www.linksys.com</manufacturerURL>
+<modelDescription>Velop</modelDescription>
+<modelName>WHW03</modelName>
+<modelNumber>WHW03</modelNumber>
+<modelURL>http://www.linksys.com</modelURL>
+<serialNumber>00000000000000</serialNumber>
+<UDN>uuid:7c63751f-5ca4-e3c3-0b11-10a8e69a3bd4</UDN>
+<UPC>0123450db19b</UPC>
+<serviceList>
+<service>
+<serviceType>urn:schemas-upnp-org:service:Layer3Forwarding:1</serviceType>
+<serviceId>urn:upnp-org:serviceId:L3Forwarding1</serviceId>
+<SCPDURL>/Layer3ForwardingSCPD.xml</SCPDURL>
+<controlURL>/upnp/control/Layer3Forwarding</controlURL>
+<eventSubURL>/upnp/event/Layer3Forwarding</eventSubURL>
+</service>
+</serviceList>
+<deviceList>
+    <device>
+        <deviceType>urn:schemas-upnp-org:device:WANDevice:2</deviceType>
+        <friendlyName>WANDevice:2</friendlyName>
+        <manufacturer>Linksys</manufacturer>
+        <manufacturerURL>http://www.linksys.com</manufacturerURL>
+        <modelDescription>Velop</modelDescription>
+        <modelName>WHW03</modelName>
+        <modelNumber>WHW03</modelNumber>
+        <modelURL>http://www.linksys.com</modelURL>
+        <serialNumber>00000000000000</serialNumber>
+        <UDN>uuid:929b574e-0e85-d7ff-c621-2a73e9583072</UDN>
+        <UPC>0123450db19b</UPC>
+        <serviceList>
+<service>
+<serviceType>urn:schemas-upnp-org:service:WANCommonInterfaceConfig:1</serviceType>
+<serviceId>urn:upnp-org:serviceId:WANCommonIFC1</serviceId>
+<SCPDURL>/WANCommonInterfaceConfigSCPD.xml</SCPDURL>
+<controlURL>/upnp/control/WANCommonInterfaceConfig0</controlURL>
+<eventSubURL>/upnp/event/WANCommonInterfaceConfig0</eventSubURL>
+</service>
+</serviceList>
+<deviceList>
+    <device>
+        <deviceType>urn:schemas-upnp-org:device:WANConnectionDevice:2</deviceType>
+        <friendlyName>WANConnectionDevice:2</friendlyName>
+        <manufacturer>Linksys</manufacturer>
+        <manufacturerURL>http://www.linksys.com</manufacturerURL>
+        <modelDescription>Velop</modelDescription>
+        <modelName>WHW03</modelName>
+        <modelNumber>WHW03</modelNumber>
+        <modelURL>http://www.linksys.com</modelURL>
+        <serialNumber>00000000000000</serialNumber>
+        <UDN>uuid:30f0554e-9a8c-a07c-a6b4-30be0315fbfb</UDN>
+        <UPC>0123450db19b</UPC>
+        <serviceList>
+       <service>
+           <serviceType>urn:schemas-upnp-org:service:WANIPConnection:2</serviceType>
+           <serviceId>urn:upnp-org:serviceId:WANIPConn1</serviceId>
+           <SCPDURL>/WANIPConnectionServiceSCPD.xml</SCPDURL>
+           <controlURL>/upnp/control/WANIPConnection0</controlURL>
+           <eventSubURL>/upnp/event/WANIPConnection0</eventSubURL>
+       </service>
+<service>
+<serviceType>urn:schemas-upnp-org:service:WANEthernetLinkConfig:1</serviceType>
+<serviceId>urn:upnp-org:serviceId:WANEthLinkC1</serviceId>
+<SCPDURL>/WANEthernetLinkConfigSCPD.xml</SCPDURL>
+<controlURL>/upnp/control/WANEthernetLinkConfig0</controlURL>
+<eventSubURL>/upnp/event/WANEthernetLinkConfig0</eventSubURL>
+</service>
+        </serviceList>
+	<presentationURL>/index.asp</presentationURL>
+    </device>
+</deviceList>
+</device>
+</deviceList>
+<presentationURL>http://WHW03.home.linksys.com</presentationURL>
+</device>
+</root>

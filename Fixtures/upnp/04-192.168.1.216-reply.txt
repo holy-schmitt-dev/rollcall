@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=1800
+EXT: 
+LOCATION: http://192.168.1.216:31122/sony/ssdp/dd.xml
+SERVER: FedoraCore/2 UPnP/1.0 MINT-X/1.8.1
+ST: upnp:rootdevice
+USN: uuid:2ae62a24-882a-ef0a-feaa-81111e11e44d::upnp:rootdevice
+

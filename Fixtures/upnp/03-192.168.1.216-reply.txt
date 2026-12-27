@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=1800
+DATE: Sat, 26 Dec 2026 03:52:22 GMT
+EXT:
+LOCATION: http://192.168.1.216:8008/ssdp/device-desc.xml
+OPT: "http://schemas.upnp.org/upnp/1/0/"; ns=01
+01-NLS: cb623e71-cce1-90ab-fde2-b05f652e51fe
+SERVER: Linux/5.15.192-android14-11-g7111ed098f2d-ab15644640, UPnP/1.0, Chromecast/1.6.18
+X-User-Agent: redsonic
+ST: upnp:rootdevice
+USN: uuid:5c05b69e-e183-ca82-7365-d7d9b8f214d5::upnp:rootdevice
+BOOTID.UPNP.ORG: 0
+CONFIGID.UPNP.ORG: 2
+

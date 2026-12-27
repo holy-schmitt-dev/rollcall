@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=1800
+DATE: Sat, 26 Dec 2026 03:52:24 GMT
+EXT:
+LOCATION: http://192.168.1.1:49152/IGDdevicedesc.xml
+OPT: "http://schemas.upnp.org/upnp/1/0/"; ns=01
+01-NLS: 218d7c0d-fbf7-52ff-928d-d53668c3bbd0
+SERVER: Linux/3.14.77, UPnP/1.0, Portable SDK for UPnP devices/1.6.19
+X-User-Agent: redsonic
+ST: upnp:rootdevice
+USN: uuid:7c63751f-5ca4-e3c3-0b11-10a8e69a3bd4::upnp:rootdevice
+

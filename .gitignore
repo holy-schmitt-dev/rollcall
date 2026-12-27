@@ -1,0 +1,31 @@
+# Build output
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+build/
+dist/
+*.dmg
+*.profraw
+.DS_Store
+
+# Never commit signing material or secrets
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem
+.env
+.env.*
+
+# Never commit anything that describes a real network. Raw captures, pictures of a real
+# network and working notes hold people's names, hardware addresses and device ids.
+reference/
+docs/review/
+docs/superpowers/
+docs/spikes/
+.rollcall-review/
+.superpowers/
